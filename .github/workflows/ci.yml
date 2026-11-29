@@ -139,6 +139,11 @@ jobs:
           target: google_apis_playstore
           arch: x86_64
           profile: pixel_7_pro
-          disable-animations: true
+          # Désactiver les animations coupait adb juste après le démarrage (« error: closed ») :
+          # l'adbd des images récentes redémarre. On attend qu'il revienne avant les tests.
+          disable-animations: false
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot-save -camera-back none -gpu swiftshader_indirect
-          script: npm run test:android
+          script: |
+            adb wait-for-device shell 'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done; sleep 10'
+            adb wait-for-device
+            npm run test:android
