@@ -161,18 +161,16 @@ export function effacerAppli() {
 }
 
 let navigateur
-/**
- * (Re)lance l'appli à froid et renvoie la page de sa WebView, pilotable par Playwright.
- * Un démarrage à froid redemande l'empreinte, comme une vraie réouverture.
- */
-export async function ouvrirAppli() {
-  await navigateur?.close().catch(() => {})
-  adb('shell', 'am', 'force-stop', APP)
-  adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
+let pidBranche = ''
+
+/** Branche Playwright sur la WebView du processus courant de l'appli. */
+async function brancher() {
   let socket
   await attendre(() => {
-    const pid = adbOuRien('shell', 'pidof', APP).trim()
-    socket = pid && adb('shell', 'cat', '/proc/net/unix').match(`webview_devtools_remote_${pid}`)
+    pidBranche = adbOuRien('shell', 'pidof', APP).trim()
+    socket =
+      pidBranche &&
+      adb('shell', 'cat', '/proc/net/unix').match(`webview_devtools_remote_${pidBranche}`)
     return Boolean(socket)
   }, 'WebView débogable (APK de debug installé ?)')
   adb('forward', `tcp:${PORT_CDP}`, `localabstract:${socket[0]}`)
@@ -184,6 +182,51 @@ export async function ouvrirAppli() {
   const page = navigateur.contexts()[0].pages()[0]
   await page.waitForLoadState('domcontentloaded')
   return page
+}
+
+/**
+ * (Re)lance l'appli à froid et renvoie la page de sa WebView, pilotable par Playwright.
+ * Un démarrage à froid redemande l'empreinte, comme une vraie réouverture.
+ */
+export async function ouvrirAppli() {
+  await navigateur?.close().catch(() => {})
+  adb('shell', 'am', 'force-stop', APP)
+  adbOuRien('logcat', '-c')
+  adb('shell', 'monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
+  return brancher()
+}
+
+/**
+ * Page fermée en cours de test : si l'appli tourne toujours dans le même processus, ce n'est que
+ * la connexion de débogage qui a lâché (émulateur lent) → on se rebranche. Sinon l'appli a été
+ * tuée ou a planté : échec, avec les lignes utiles du journal d'Android.
+ */
+export async function rebrancher() {
+  const pid = adbOuRien('shell', 'pidof', APP).trim()
+  if (pid && pid === pidBranche) {
+    console.log('⚠ connexion à la WebView perdue, appli toujours vivante : rebranchement')
+    await navigateur?.close().catch(() => {})
+    return brancher()
+  }
+  const journal = adbOuRien('logcat', '-d')
+    .split('\n')
+    .filter((l) => /FATAL|AndroidRuntime|lowmemorykiller|Killing \d+:io\.github|has died|ANR in/.test(l))
+    .slice(-15)
+    .join('\n')
+  throw new Error(`L'appli s'est arrêtée (pid ${pidBranche} → ${pid || 'aucun'}).\n${journal}`)
+}
+
+/** Attend `action(page)` ; si la page se ferme en route, se rebranche une fois (voir rebrancher). */
+export async function avecRebranchement(page, action) {
+  try {
+    await action(page)
+    return page
+  } catch (erreur) {
+    if (!/has been closed/.test(erreur.message)) throw erreur
+    const nouvelle = await rebrancher()
+    await action(nouvelle)
+    return nouvelle
+  }
 }
 
 export async function fermer() {

@@ -6,6 +6,7 @@ import { after, before, test } from 'node:test'
 import {
   annulerInvite,
   attendreInvite,
+  avecRebranchement,
   doigt,
   doigtAccepte,
   effacerAppli,
@@ -24,8 +25,12 @@ const DELAI = { timeout: 180_000 }
 
 let page
 
-const tableauDeBord = () =>
-  page.getByRole('heading', { name: 'Tableau de bord' }).waitFor({ timeout: 60_000 })
+/** Tableau de bord ; `page` est remplacée si la connexion à la WebView a dû être refaite. */
+const tableauDeBord = async () => {
+  page = await avecRebranchement(page, (p) =>
+    p.getByRole('heading', { name: 'Tableau de bord' }).waitFor({ timeout: 60_000 }),
+  )
+}
 
 /** Tableau de bord avec la pesée : la clé rendue par le téléphone déchiffre bien les données. */
 async function donneesLisibles() {
