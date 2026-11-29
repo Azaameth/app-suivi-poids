@@ -112,6 +112,12 @@ main > :first-child:not(.card) {
   flex: none;
 }
 
+/* Titre sur deux lignes : la mascotte prend leur hauteur (AppHeader, useTitreSurDeuxLignes). */
+.app-header h1[data-deux-lignes] .mascotte {
+  width: 2.5em;
+  height: 2.5em;
+}
+
 /* Machimoto qui parle : bulle à gauche du texte, la pointe vers la mascotte. */
 .machimoto-dit {
   display: flex;
@@ -1000,34 +1006,21 @@ form.objectif label select {
   margin: 1rem 0 0.5rem;
 }
 
+/* Pastilles séparées qui passent à la ligne : avec le texte agrandi d'Android (130 % sur le
+   Galaxy A55), quatre libellés égaux ne tenaient plus sur une ligne et débordaient. */
 .segments {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
   flex: 1 1 18rem;
   max-width: 24rem;
 }
 
 .segments button {
-  flex: 1;
-  min-width: 0;
+  flex: 1 1 auto;
   padding-inline: 0.25rem;
-  border-radius: 0;
-  margin-left: -1px;
+  border-radius: 0.5rem;
   white-space: nowrap;
-}
-
-.segments button:first-child {
-  margin-left: 0;
-  border-radius: 0.5rem 0 0 0.5rem;
-}
-
-.segments button:last-child {
-  border-radius: 0 0.5rem 0.5rem 0;
-}
-
-/* Le bouton choisi passe au-dessus de ses voisins : sa bordure reste entière. */
-.segments button[aria-pressed='true'] {
-  position: relative;
-  z-index: 1;
 }
 
 .card.graphique {
