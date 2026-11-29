@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import type { AuthUser } from '../../core'
 import { SuggestionButton } from '../suggestions/SuggestionButton'
 import { SyncIndicator } from '../sync/SyncIndicator'
@@ -21,12 +21,14 @@ export function AppHeader({
   onSettings?: () => void
   nav?: ReactNode
 }) {
+  const titre = useRef<HTMLSpanElement>(null)
+  const deuxLignes = useTitreSurDeuxLignes(titre)
   return (
     <header className="app-header">
       <div className="barre-haut">
-        <h1>
+        <h1 data-deux-lignes={deuxLignes || undefined}>
           <Mascotte taille={30} />
-          Professeur Machimoto
+          <span ref={titre}>Professeur Machimoto</span>
         </h1>
         {user && (
           <div className="row">
@@ -39,4 +41,26 @@ export function AppHeader({
       {nav}
     </header>
   )
+}
+
+/**
+ * Vrai quand le titre passe sur plusieurs lignes (écran étroit, texte agrandi d'Android) : la
+ * mascotte grandit alors à la hauteur des deux lignes (CSS). Pas en CSS seul : une icône à la
+ * hauteur du titre réduit sa largeur, il s'allonge, l'icône regrandit… (boucle constatée).
+ * Pas d'oscillation : agrandir l'icône ne peut que garder le titre sur deux lignes.
+ */
+function useTitreSurDeuxLignes(titre: RefObject<HTMLSpanElement | null>) {
+  const [deuxLignes, setDeuxLignes] = useState(false)
+  useLayoutEffect(() => {
+    const el = titre.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const mesurer = () => {
+      // Une ligne ≈ 1,2 × la taille du texte (line-height « normal »), deux lignes ≈ 2,4 ×.
+      setDeuxLignes(el.offsetHeight > parseFloat(getComputedStyle(el).fontSize) * 1.8)
+    }
+    const observateur = new ResizeObserver(mesurer)
+    observateur.observe(el)
+    return () => observateur.disconnect()
+  }, [titre])
+  return deuxLignes
 }
