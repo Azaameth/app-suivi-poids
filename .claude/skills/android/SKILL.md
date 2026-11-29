@@ -34,6 +34,15 @@ installation, lancement. `-- --apk` s'arrête à l'APK.
 > restriction de la clé d'API). La config dépend désormais de `MODE` ; ne jamais construire un APK
 > de dev autrement que par `npm run android`.
 
+## Tests automatiques
+
+`npm run test:android` (≈ 2 min, émulateur démarré, ports Firebase 9099 / 8080 libres) : APK,
+émulateurs Firebase, puis `tests/android/empreinte.test.mjs` (création, réouverture, doigt
+inconnu, verrou, phrase, empreinte ajoutée, déconnexion). Briques réutilisables dans
+`tests/android/appareil.mjs` : `preparerAppareil` (code PIN + empreinte du doigt 1, **émulateur
+seulement**), `doigt(id)`, `attendreInvite`, `enregistrerEmpreinte`, `ouvrirAppli` (démarrage à
+froid + page Playwright). Un scénario Android nouveau → l'y ajouter.
+
 ## 3. Piloter et regarder
 
 - `node .claude/skills/android/webview.mjs connexion` : compte e-mail neuf, coffre, tableau de bord.

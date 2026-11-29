@@ -104,6 +104,7 @@ Résumé ci-dessous ; détail et versions dans `docs/stack.md`.
 | `npm run dev` + `npm run emulators` | Appli en dev contre les émulateurs (UI : http://localhost:4000)                                                             |
 | `npm run android`                   | APK de dev (projet fictif, garde-fou anti-production) installé et lancé sur l'appareil branché ; voir la skill `android`     |
 | `npm run verify`                    | Secrets, exports inutilisés, lint, types, tests unitaires, tests des outils, build                                          |
+| `npm run test:android`              | Parcours de l'empreinte sur **émulateur Android** démarré (≈ 2 min ; ports 9099 / 8080 libres) ; aussi en CI (`android-e2e`) |
 | `npm run test:emulateurs`           | Règles, stockage, hors ligne, session (son propre émulateur, ports 8181 / 9199)                                             |
 | `npm run suggestions`               | Suggestions des proches en prod (SDK Admin, lecture seule ; `--aide`, `--emulateur`) : Maxime, ou Claude **sur sa demande** |
 | `npm run deploy`                    | Maxime uniquement : verify + test:emulateurs + Hosting et règles                                                            |

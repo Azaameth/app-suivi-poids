@@ -97,7 +97,9 @@ public class CoffreAppareilPlugin extends Plugin {
             cipher.init(Cipher.ENCRYPT_MODE, creerCle(uid));
             authentifier(call, cipher, "Déverrouiller avec l’empreinte", c -> {
                 byte[] chiffre = c.doFinal(brute);
-                preferences().edit().putString(uid, b64(c.getIV()) + ":" + b64(chiffre)).apply();
+                // commit() et non apply() : écrit avant de répondre. Avec apply() (écriture
+                // différée), l'appli fermée aussitôt après perdait la clé (vu par test:android).
+                preferences().edit().putString(uid, b64(c.getIV()) + ":" + b64(chiffre)).commit();
                 call.resolve();
             }, () -> Arrays.fill(brute, (byte) 0));
         } catch (Exception e) {
@@ -224,7 +226,7 @@ public class CoffreAppareilPlugin extends Plugin {
     }
 
     private void effacer(String uid) throws Exception {
-        preferences().edit().remove(uid).apply();
+        preferences().edit().remove(uid).commit();
         KeyStore ks = keystore();
         if (ks.containsAlias(alias(uid))) ks.deleteEntry(alias(uid));
     }

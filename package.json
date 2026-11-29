@@ -15,6 +15,7 @@
     "test": "vitest run --config config/vite.config.ts",
     "test:watch": "vitest --config config/vite.config.ts",
     "test:emulateurs": "firebase emulators:exec --config firebase/firebase.tests.json --only auth,firestore --project demo-suivi-poids \"vitest run --config config/vitest.emulateurs.config.ts\" && node scripts/empreinte.mjs marquer emulateurs",
+    "test:android": "node scripts/android.mjs && firebase emulators:exec --only auth,firestore --project demo-suivi-poids \"node --test --test-concurrency=1 'tests/android/*.test.mjs'\"",
     "emulators": "firebase emulators:start --project demo-suivi-poids --import=.emulator-data --export-on-exit=.emulator-data",
     "android": "node scripts/android.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",
