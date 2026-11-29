@@ -17,7 +17,7 @@
 - **Utilisateur :** Maxime (GitHub : Azaameth), développeur data/BI (SQL, Snowflake, Power BI, PHP, PowerShell). À l'aise en code, **moins familier du dev front/mobile** (React, PWA, Android, Capacitor) : expliquer brièvement les notions nouvelles, sans noyer.
 - **Langue :** français. Réponses concises et directes.
 - **Façon de travailler :** itérative, sur du code réel. Une PR par bloc, vérifications à chaque fois, attendre le résultat avant d'enchaîner. Questions et tâches pour Maxime → issues GitHub (label `pour-maxime`).
-- **Téléphone de test :** Google Pixel 7 Pro.
+- **Téléphone de test :** Samsung Galaxy A55 (Android 17, One UI 9, texte agrandi à 130 %) depuis le 2026-11-29 ; avant : Pixel 7 Pro. Débogage USB : désactiver le **Bloqueur automatique** (Sécurité et confidentialité).
 
 **Projet :** suivi de poids perso, distribué en APK (pas de Play Store) avec une version web (https://machimoto.web.app). Données **chiffrées** de bout en bout, synchronisées avec Firebase, utilisables **hors ligne**. Ordre : web d'abord, puis APK ; ne pas sauter de jalon.
 
@@ -84,16 +84,16 @@ Résumé ci-dessous ; détail et versions dans `docs/stack.md`.
 
 ---
 
-## 4. Où on en est (2026-11-23)
+## 4. Où on en est (2026-11-29)
 
 - **Jalon 1** (socle web) : terminé, tag `v0.1.0`.
 - **Jalon 2** (fonctionnel, blocs 2.1 → 2.14) : terminé et en production ; tags `v0.2.0`, `v0.2.1`, `v0.3.0` (2.9 à 2.14, 6.1, graphique explorable).
 - Restitution : v1 faite (2.6) ; **v1.1 (objectif, profil, IMC) = bloc 6.1, avancé avant le jalon 3 (D55), terminé et déployé** ; Q1 tranchée (D56) ; infobulles d'explication proposées (#44). Import CSV robuste et export « Pour Excel » (#64, D59) ; ergonomie coffre / graphique (#65) ; graphique explorable et légende par couche (#70, D60, validé sur le Pixel le 2026-11-23).
 - **Idée suivante :** cercles de proches, partage chiffré du suivi (#74), après la `v1.0.0` (blocs 6.2 → 6.8 proposés).
 - Avant le jalon 3 : tests accélérés (#62, `npm test` 9,7 s → 4,8 s) ; audit de dette (skill `audit-dette`), graphique découpé (`cadre.ts`, `useExploration.ts`), `check:exports`.
-- **Jalon 3 (APK)** : SDK Android en ligne de commande et 3 émulateurs (D62) ; bloc 3.1 Capacitor fait (`npm run android`, D63 : config Firebase choisie par `MODE`, D64 : pas de service worker sur Android).
-- Bloc 3.2 clos (#88). **Bloc 3.3** : adaptateurs natifs, et KeyStore natif lié à l'empreinte (#82, D68 à D70) ; reste la validation de l'empreinte sur émulateur et sur le Pixel, par Maxime.
-- **Prochain :** bloc 3.4 (icônes, écran de démarrage, nom). Liste de Maxime à son retour : #78.
+- **Jalon 3 (APK)** : SDK Android en ligne de commande et 3 émulateurs (D62) ; blocs 3.1 à 3.4 faits : Capacitor (D63, D64), Firebase Android (D65), adaptateurs natifs et KeyStore lié à l'empreinte (D66 à D70), icône, démarrage et nom court « Machimoto » (D71, D75). Validés sur le Galaxy A55 le 2026-11-29.
+- **Jalon 4 avancé** : signature de release (#94), APK compilé à chaque PR (#95), workflow de release sur tag (#96) fusionnés ; secret `GOOGLE_SERVICES_JSON_BASE64` en place. Manquent la clé de release et les autres secrets (Maxime).
+- **Prochain :** bloc 3.5 (tests sur téléphone, tag `v0.4.0`) ; tests automatiques (parcours Android sur émulateur avec empreinte simulée, parcours web en CI, captures avec texte agrandi). Liste de Maxime : #78.
 
 ---
 
