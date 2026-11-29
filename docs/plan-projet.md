@@ -607,11 +607,12 @@ git check-ignore android/app/google-services.json && echo "OK : ignoré"
 | --------------------------------------------------------------------------------- | ----------------------------------------------- | --- |
 | Mode avion, création et modification, fermeture complète de l'appli, réouverture  | Données présentes (cache natif)                 | [ ] |
 | Sortie du mode avion                                                              | Synchro automatique                             | [ ] |
-| Modification sur le web pendant que le téléphone est hors ligne, puis reconnexion | Conflit résolu selon la règle choisie           | [ ] |
+| Modification sur le web pendant que le téléphone est hors ligne, puis reconnexion | Dernière écriture gagnante (D6)                 | [ ] |
 | Désinstallation puis réinstallation                                               | Connexion + phrase secrète → données récupérées | [ ] |
+| Fermeture complète puis réouverture (coffre créé sur le téléphone)                | Empreinte seule, sans la phrase (D68)           | [ ] |
 | Débogage via `chrome://inspect`                                                   | Aucune erreur dans la console                   | [ ] |
 
-**🏁 Fin du jalon 3 :** tag `v0.3.0` (APK de debug).
+**🏁 Fin du jalon 3 :** tag `v0.4.0` (APK de debug ; `v0.3.0` est déjà la fin du jalon 2, D74).
 
 ---
 
@@ -768,6 +769,7 @@ Déclenché sur un tag `v*` :
 | D71 | 2026-11-27 | Icône et écran de démarrage Android : mascotte (src/assets/machimoto.svg) sur le violet de l'appli #6750a4, aussi en fond de l'écran de démarrage d'Android 12+ (windowSplashScreenBackground) ; icône adaptative sans marge ajoutée (premier plan déjà dimensionné pour la zone sûre) ; colorPrimary / colorPrimaryDark de l'appli au lieu de l'indigo de Capacitor ; nom affiché inchangé « Professeur Machimoto ». Sources dans assets/, générées avec @capacitor/assets 4.0.0 (npx, pas de dépendance ajoutée) | Même identité que la version web (icône maskable violette) ; arbitrage d'Azaameth : partir de la mascotte | Icônes PNG de la PWA telles quelles ; nom court « Machimoto » sous l'icône |
 | D72 | 2026-11-27 | APK de release : signature lue par Gradle uniquement dans l'environnement (ANDROID_KEYSTORE_FILE, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD ; la CI décode ANDROID_KEYSTORE_BASE64 dans un fichier temporaire), APK non signé sans elles ; versionName = APP_VERSION (tag) sinon package.json, versionCode calculé X*10000+Y*100+Z ; APK nommé machimoto-<version>-<type>.apk, npm run android prend le plus récent du dossier | Rien de secret dans le repo public ; une seule source pour la version ; nom de l'APK avec la version (critère du bloc 4.3) | keystore.properties local (fichier en plus à protéger) ; versionCode tenu à la main |
 | D73 | 2026-11-27 | Release sur tag vX.Y.Z (release.yml) : tout vérifier et construire d'abord (verify, test:emulateurs, APK signé vérifié par apksigner), puis publier (firebase deploy hosting + règles avec le compte de service, GitHub Release avec l'APK et des notes générées) ; arrêt d'emblée si un secret manque ou si le tag ne correspond pas à package.json ; environnement GitHub « production » (approbation possible) ; fichiers sensibles dans RUNNER_TEMP, effacés même en cas d'échec. Pousser un tag est réservé à Azaameth : le hook garde-fous refuse à Claude tout push de tag de version | Un tag = un déploiement : le geste reste celui d'Azaameth (seul à déployer) ; rien à moitié publié si un build échoue ; version unique (D72) | Déploiement web séparé de la release APK ; release déclenchée à la main (workflow_dispatch) |
+| D74 | 2026-11-27 | Fin du jalon 3 : tag v0.4.0 (et package.json en 0.4.0 avant le tag), au lieu de v0.3.0 prévu par le plan | v0.3.0 est déjà posé (fin du jalon 2 : 2.9 à 2.14, 6.1) ; un tag ne se réutilise pas | v0.3.1 (laisserait croire à un simple correctif) |
 
 ## ⚠️ Risques
 
