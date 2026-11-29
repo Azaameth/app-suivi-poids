@@ -319,6 +319,11 @@ le menu du profil, connexion, déverrouillage, une saisie.
   par `android/app/build.gradle` à partir de `APP_VERSION` (la release le prend du tag) ou, à
   défaut, de `package.json`. L'APK s'appelle `machimoto-<version>-<debug|release>.apk`.
   Distribution par GitHub Releases + Obtainium (jalon 4).
+- **Release automatique** (bloc 4.3, `.github/workflows/release.yml`) : pousser un tag `vX.Y.Z`
+  lance les tests, le build web de production et l'APK signé, **puis** le déploiement (Hosting +
+  règles) et une GitHub Release avec l'APK (suivie par Obtainium). Le tag doit correspondre à
+  `package.json` (sinon arrêt avant toute publication) ; il faut les secrets listés en tête du
+  workflow. Pousser un tag est réservé au mainteneur : le hook de Claude le refuse.
 
 ### APK de release signé à la main (bloc 4.1)
 
