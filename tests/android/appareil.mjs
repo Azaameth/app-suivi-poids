@@ -72,6 +72,22 @@ export async function doigt(id) {
   await pause(400)
 }
 
+/**
+ * Doigt reconnu : posé jusqu'à ce que la fenêtre d'empreinte se ferme. Sur un émulateur lent
+ * (CI), la fenêtre s'affiche avant que le capteur écoute : un premier contact peut se perdre.
+ */
+export async function doigtAccepte(id) {
+  for (let essai = 0; essai < 6; essai++) {
+    await doigt(id)
+    const ferme = await attendre(() => !inviteAffichee(), '', 4000).then(
+      () => true,
+      () => false,
+    )
+    if (ferme) return
+  }
+  throw new Error(`Doigt ${id} jamais accepté.\nÀ l'écran : ${textesEcran()}`)
+}
+
 /** La fenêtre d'empreinte d'Android (BiometricPrompt) est-elle affichée ? */
 export const inviteAffichee = () => trouver(ecran(), /biometric_prompt/) !== undefined
 
