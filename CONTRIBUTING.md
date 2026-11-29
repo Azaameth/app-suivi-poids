@@ -251,17 +251,22 @@ Les écrans passent par les **5 interfaces** de `Services` (`AuthService`, `KeyS
 
 ## 5. Tests
 
-| Suite                  | Commande                  | Contenu                                                     |
-| ---------------------- | ------------------------- | ----------------------------------------------------------- |
-| Unitaires et interface | `npm test`                | `src/**/*.test.ts(x)` : Vitest + jsdom, services en mémoire |
-| Sous émulateurs        | `npm run test:emulateurs` | Règles Firestore, stockage, hors ligne, session             |
-| Outils                 | `npm run test:outils`     | Hooks de Claude Code et scripts (`node --test`)             |
-| Android, à la main     | `npm run android`         | Parcours réel dans l'APK (émulateur ou téléphone)           |
+| Suite                  | Commande                  | Contenu                                                        |
+| ---------------------- | ------------------------- | -------------------------------------------------------------- |
+| Unitaires et interface | `npm test`                | `src/**/*.test.ts(x)` : Vitest + jsdom, services en mémoire    |
+| Sous émulateurs        | `npm run test:emulateurs` | Règles Firestore, stockage, hors ligne, session                |
+| Outils                 | `npm run test:outils`     | Hooks de Claude Code et scripts (`node --test`)                |
+| Android, automatique   | `npm run test:android`    | Empreinte de bout en bout sur **émulateur** (`tests/android/`) |
+| Android, à la main     | `npm run android`         | Parcours réel dans l'APK (émulateur ou téléphone)              |
 
 - Les tests d'interface utilisent `src/test/appHarness.tsx` (connexion, création du coffre…)
   et les adaptateurs `src/adapters/memory/`.
 - Les adaptateurs natifs (`src/adapters/native/`) sont testés avec des plugins Capacitor
   **simulés** (`vi.mock`). Leur comportement réel se vérifie dans l'émulateur Android.
+- `test:android` (≈ 2 min) demande un **émulateur Android démarré** (pas un téléphone : il efface
+  le verrouillage de l'écran) et les ports Firebase 9099 / 8080 libres (`npm run emulators`
+  arrêté) ; Playwright vient de `~/.cache/claude-machimoto/playwright` (`voir-appli --installer`).
+  La CI le joue aussi (job `android-e2e`).
 - `test:emulateurs` lance **ses propres émulateurs** (ports 8181 et 9199) : il peut tourner
   pendant que `npm run emulators` est ouvert.
 - Interface asynchrone : préférez `findBy…` et attendez la fin des « Chargement… » ; les tests

@@ -36,6 +36,7 @@ le code, et la décision qui l'a fixé (`Dxx`, détaillée dans le 🗂️ Regis
 | Tests Firebase    | Émulateurs Firebase, `@firebase/rules-unit-testing`     | Règles, stockage, hors ligne (`npm run test:emulateurs`)    | D8, D19       |
 | Qualité           | ESLint 10 (+ règle d'architecture), Prettier 3          | `npm run verify`                                            |               |
 | CI                | **GitHub Actions** (`ci.yml`), Dependabot               | Check `verify` obligatoire sur `main`                       | D14           |
+| Tests Android     | `node --test` + Playwright (WebView), `adb emu finger` ; CI : `reactivecircus/android-emulator-runner` 2.38.0 | Parcours de l'empreinte sur émulateur (`npm run test:android`) | D76 |
 | Distribution      | GitHub Releases + **Obtainium** (jalon 4)               | APK sans Play Store                                         | D5            |
 
 ## Application (web et Android)
