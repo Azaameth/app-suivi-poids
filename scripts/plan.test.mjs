@@ -46,3 +46,11 @@ test('journal et décision ajoutés en fin de tableau, barres échappées, numé
   )
   assert.match(t, /\| D10 \| \d{4}-\d{2}-\d{2} \| D \| R \| A \|/)
 })
+
+test('critère dans un tableau de scénarios (bloc 3.5) : seule la case de la ligne visée', () => {
+  const scenarios =
+    '| Scénario | Attendu | OK |\n|---|---|---|\n| Mode avion | Données présentes | [ ] |\n| Débogage via `chrome://inspect` | Aucune erreur | [ ] |\n'
+  const t = appliquer(scenarios, ['critere', 'Débogage via'])
+  assert.match(t, /\| Débogage via `chrome:\/\/inspect` \| Aucune erreur \| \[x\] \|/)
+  assert.match(t, /\| Mode avion \| Données présentes \| \[ \] \|/)
+})

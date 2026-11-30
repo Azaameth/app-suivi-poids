@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Mises à jour fiables de docs/plan-projet.md (utilisé par le skill fin-de-bloc) :
 //   node scripts/plan.mjs cocher <bloc>                          case du 📍 Suivi
-//   node scripts/plan.mjs critere "<extrait unique>"             case « - [ ] » d'un critère
+//   node scripts/plan.mjs critere "<extrait unique>"             case « - [ ] » d'un critère, ou « [ ] » en fin de ligne de tableau
 //   node scripts/plan.mjs journal <bloc> "<note>"                ligne datée du 📝 Journal
 //   node scripts/plan.mjs decision "<décision>" "<raison>" "<alternatives>"   D suivante au Registre
 // Chaque commande échoue (code 1) si sa cible est absente ou ambiguë : rien n'est écrit.
@@ -50,12 +50,16 @@ export function appliquer(texte, [commande, ...args]) {
     }
     case 'critere': {
       const [extrait] = args
+      // Case de liste « - [ ] » ou case « [ ] » d'une ligne de tableau (scénarios du bloc 3.5)
+      const caseTableau = /\|\s*\[ \]\s*\|\s*$/
       const idx = lignes.flatMap((l, i) =>
-        l.startsWith('- [ ] ') && l.includes(extrait) ? [i] : [],
+        (l.startsWith('- [ ] ') || caseTableau.test(l)) && l.includes(extrait) ? [i] : [],
       )
       if (idx.length !== 1)
         echec(`critère « ${extrait} » : ${idx.length} correspondance(s), il en faut une`)
-      lignes[idx[0]] = lignes[idx[0]].replace('- [ ] ', '- [x] ')
+      lignes[idx[0]] = lignes[idx[0]].startsWith('- [ ] ')
+        ? lignes[idx[0]].replace('- [ ] ', '- [x] ')
+        : lignes[idx[0]].replace(caseTableau, (c) => c.replace('[ ]', '[x]'))
       break
     }
     case 'journal': {
