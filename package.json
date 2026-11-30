@@ -1,7 +1,7 @@
 {
   "name": "app-suivi-poids",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Professeur Machimoto — suivi de poids chiffré (web + Android), synchronisé avec Firebase.",
   "license": "AGPL-3.0-or-later",
   "type": "module",

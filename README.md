@@ -186,8 +186,8 @@ Installation détaillée (Windows, macOS, Linux, SDK Android), conventions et d�
 | -------------------- | ------------------------------------------------------------------------- | ----------- |
 | 1 · Socle web        | Repo, Firebase, interfaces, chiffrement, règles, auth, hébergement        | ✅ `v0.1.0` |
 | 2 · Fonctionnel      | Pesées, tableau de bord, hors ligne, proches, code de secours, import CSV | ✅ `v0.3.0` |
-| 3 · APK              | Capacitor Android, adaptateurs natifs, tests sur téléphone                | 🚧 en cours |
-| 4 · Distribution     | Signature, workflow de release, GitHub Releases + Obtainium               | ⏳          |
+| 3 · APK              | Capacitor Android, adaptateurs natifs, tests sur téléphone                | ✅ `v0.4.0` |
+| 4 · Distribution     | Signature, workflow de release, GitHub Releases + Obtainium               | 🚧 en cours |
 | 6 · Restitution v1.1 | Profil, objectif, repères d'IMC, graphique explorable                     | ✅ `v0.3.0` |
 
 Le détail, bloc par bloc, se trouve dans [docs/plan-projet.md](docs/plan-projet.md) (📍 Suivi).
