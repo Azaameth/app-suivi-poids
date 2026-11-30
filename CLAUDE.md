@@ -93,7 +93,8 @@ Résumé ci-dessous ; détail et versions dans `docs/stack.md`.
 - Avant le jalon 3 : tests accélérés (#62, `npm test` 9,7 s → 4,8 s) ; audit de dette (skill `audit-dette`), graphique découpé (`cadre.ts`, `useExploration.ts`), `check:exports`.
 - **Jalon 3 (APK)** : SDK Android en ligne de commande et 3 émulateurs (D62) ; blocs 3.1 à 3.4 faits : Capacitor (D63, D64), Firebase Android (D65), adaptateurs natifs et KeyStore lié à l'empreinte (D66 à D70), icône, démarrage et nom court « Machimoto » (D71, D75). Validés sur le Galaxy A55 le 2026-11-29.
 - **Jalon 4 avancé** : signature de release (#94), APK compilé à chaque PR (#95), workflow de release sur tag (#96) fusionnés ; secret `GOOGLE_SERVICES_JSON_BASE64` en place. Manquent la clé de release et les autres secrets (Maxime).
-- **Prochain :** bloc 3.5 (tests sur téléphone, tag `v0.4.0`) ; tests automatiques (parcours Android sur émulateur avec empreinte simulée, parcours web en CI, captures avec texte agrandi). Liste de Maxime : #78.
+- **Jalon 3 terminé** (bloc 3.5 clos le 2026-11-30, scénarios hors ligne couverts par les tests antérieurs) : version `0.4.0`, tag `v0.4.0` posé par Maxime. Jalon 4 : 4.1 à 4.3 codés (signature par l'environnement D72, APK en CI, release sur tag D73) ; restent la clé de release, les 6 secrets et le premier tag (#98).
+- **Prochain :** tests automatiques (parcours Android sur émulateur avec empreinte simulée #102, parcours web en CI, captures avec texte agrandi), puis 4.4 (Obtainium) et 4.5 (vérification développeur, #47). Liste de Maxime : #98.
 
 ---
 
