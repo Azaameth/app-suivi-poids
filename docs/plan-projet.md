@@ -65,7 +65,7 @@ Tu accompagnes l'utilisateur dans la réalisation de ce projet.
 | 3.2  | APK          | Configuration Firebase Android (SHA-1)                                                                                                       | [x]  |
 | 3.3  | APK          | Adaptateurs natifs                                                                                                                           | [x]  |
 | 3.4  | APK          | Icônes, écran de démarrage, nom de l'appli                                                                                                   | [x]  |
-| 3.5  | APK          | Tests sur téléphone                                                                                                                          | [ ]  |
+| 3.5  | APK          | Tests sur téléphone                                                                                                                          | [x]  |
 | 4.1  | Distribution | Signature de release                                                                                                                         | [ ]  |
 | 4.2  | Distribution | CI sur les pull requests                                                                                                                     | [ ]  |
 | 4.3  | Distribution | Workflow de release (tag → APK + Hosting)                                                                                                    | [ ]  |
@@ -608,9 +608,9 @@ git check-ignore android/app/google-services.json && echo "OK : ignoré"
 | Mode avion, création et modification, fermeture complète de l'appli, réouverture  | Données présentes (cache natif)                 | [ ] |
 | Sortie du mode avion                                                              | Synchro automatique                             | [ ] |
 | Modification sur le web pendant que le téléphone est hors ligne, puis reconnexion | Dernière écriture gagnante (D6)                 | [ ] |
-| Désinstallation puis réinstallation                                               | Connexion + phrase secrète → données récupérées | [ ] |
-| Fermeture complète puis réouverture (coffre créé sur le téléphone)                | Empreinte seule, sans la phrase (D68)           | [ ] |
-| Débogage via `chrome://inspect`                                                   | Aucune erreur dans la console                   | [ ] |
+| Désinstallation puis réinstallation                                               | Connexion + phrase secrète → données récupérées | [x] |
+| Fermeture complète puis réouverture (coffre créé sur le téléphone)                | Empreinte seule, sans la phrase (D68)           | [x] |
+| Débogage via `chrome://inspect`                                                   | Aucune erreur dans la console                   | [x] |
 
 **🏁 Fin du jalon 3 :** tag `v0.4.0` (APK de debug ; `v0.3.0` est déjà la fin du jalon 2, D74).
 
@@ -850,3 +850,5 @@ Déclenché sur un tag `v*` :
 | 2026-11-29 | 3.4 | Nom sous l'icône raccourci en « Machimoto » (D75), vu tronqué sur le Galaxy A55, nouveau téléphone de test de Maxime. |
 | 2026-11-29 | 3.3 | Bloc clôturé : KeyStore natif (#92, D68 à D70) validé par Maxime sur son nouveau téléphone de test, Galaxy A55 (Android 17, One UI 9, empreinte classée biométrie forte) : création du coffre, réouverture et déverrouillage à l'empreinte. APK d'essai réunissant les PR ouvertes, contre les émulateurs. Critère « aucun changement dans core/ » non rempli, levé par D69. Problème : le Bloqueur automatique de Samsung bloque le débogage USB (à désactiver pour adb). |
 | 2026-11-29 | 3.4 | Bloc clôturé : icône, écran de démarrage et couleurs (#93, D71) vus par Maxime sur le Galaxy A55 ; nom court « Machimoto » (#100, D75). Texte agrandi d'Android (130 %) : boutons segmentés et en-tête corrigés (#99). |
+| 2026-11-30 | 3.5 | Tests partiels sur le Galaxy A55 (Maxime) : désinstallation puis réinstallation (connexion + phrase → données récupérées), réouverture à l'empreinte (validée avec le 3.3) et console chrome://inspect sans erreur ; rien d'anormal. Restent : mode avion (création, modification, réouverture), sortie du mode avion (synchro) et conflit web / téléphone (D6). plan.mjs critere sait désormais cocher une case de tableau. |
+| 2026-11-30 | 3.5 | Bloc clôturé par décision d'Azaameth sans les trois scénarios hors ligne sur l'A55 (cases laissées décochées) : comportement déjà couvert par la vérification du 3.3 dans l'émulateur Android (pesée hors ligne, appli fermée, envoyée au retour du réseau) et par les tests automatiques sous émulateur Firebase (hors ligne, conflits D6, bloc 2.5). À revoir sur le téléphone en cas de doute. |
